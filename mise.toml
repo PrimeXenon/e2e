@@ -2,6 +2,10 @@
 node = "26.15.1"
 pnpm = "12.31.0"
 
+[env]
+# Perintah `playwright` memakai salinan milik proyek, tanpa proses pnpm tambahan.
+_.path = ["{{config_root}}/node_modules/.bin"]
+
 [tasks.install]
 description = "Install dependencies"
 run = "pnpm install --frozen-lockfile"

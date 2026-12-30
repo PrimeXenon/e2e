@@ -13,7 +13,8 @@ dengan `ls test/<task-id>/`, dan jangan memaksanya masuk commit.
   terbaru, baru jalankan. Jangan membuat ulang dari nol dan jangan membuat file kedua
   untuk skenario yang sama.
 - Jangan mengubah folder task lain.
-- Jalankan dengan `pnpm exec playwright test test/<task-id>/`, dengan garis miring di akhir.
+- Jalankan dengan `playwright test test/<task-id>/`, dengan garis miring di akhir.
+  Jangan lewat `pnpm exec`, karena menambah sekitar 27 thread dari kuota 300 di server.
 
 ## Saat menyesuaikan tes yang sudah ada
 

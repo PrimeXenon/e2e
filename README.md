@@ -22,6 +22,7 @@ Perintah di atas untuk bash. Cek shell yang dipakai dengan `echo $SHELL`.
 Jalankan di dalam folder repo ini:
 
 ```bash
+mise trust         # sekali saja, supaya mise mau membaca mise.toml repo ini
 mise install       # Node.js + pnpm sesuai mise.toml
 mise run browsers  # dependency proyek + Chromium headless shell
 ```
@@ -29,7 +30,8 @@ mise run browsers  # dependency proyek + Chromium headless shell
 `mise install` hanya memasang Node.js dan pnpm. Untuk dependency proyek saja, tanpa
 browser, jalankan `mise run install`.
 
-Jangan memasang Playwright lewat mise juga: dua salinan Playwright membuat tes gagal
+Perintah `playwright` tersedia lewat mise, yang mengarahkannya ke salinan di `node_modules/`.
+Jangan menambahkan Playwright ke `[tools]` di `mise.toml`: dua salinan Playwright membuat tes gagal
 dengan pesan `did not expect test() to be called here`.
 
 ## Smoke test
@@ -39,8 +41,10 @@ Tidak login dan tidak menguji fitur.
 
 ```bash
 cp .env.example .env   # sekali saja, lalu isi BASE_URL dengan URL halaman login
-pnpm exec playwright test test/smoke.spec.ts
+playwright test test/smoke.spec.ts
 ```
+
+Jangan lewat `pnpm exec`, karena menambah sekitar 27 thread dari kuota 300 di server.
 
 Screenshot tersimpan di `test-results/`, yang dikosongkan setiap kali tes dijalankan.
 
@@ -50,7 +54,7 @@ Setiap task punya satu folder: `test/<task-id>/`. Folder ini tidak ikut commit, 
 ada di home ssh pembuatnya.
 
 ```bash
-pnpm exec playwright test test/<task-id>/   # garis miring di akhir wajib
+playwright test test/<task-id>/   # garis miring di akhir wajib
 ```
 
 Tanpa garis miring di akhir, `test/12` juga menjalankan `test/123`.
