@@ -1,0 +1,12 @@
+[tools]
+node = "26.15.1"
+pnpm = "12.31.0"
+
+[tasks.install]
+description = "Install dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.browsers]
+description = "Install Playwright browsers"
+depends = ["install"]
+run = "pnpm exec playwright install --only-shell chromium"

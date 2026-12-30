@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.auth/
+bin/
+reports/*
+!reports/.gitkeep
+# Tes per task (test/<task-id>/) hanya disimpan lokal
+test/*/
+test-results/
+playwright-report/
+.run-qa.lock
+*.log
